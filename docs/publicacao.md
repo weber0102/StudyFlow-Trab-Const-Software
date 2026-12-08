@@ -21,7 +21,7 @@ O filesystem do Render Free é efêmero; o banco online fica no Neon Free. O SQL
 | Início | npm start --prefix backend |
 | Saúde | GET /api/health retorna status ok e database postgresql |
 
-O serviço pago inicialmente considerado não foi criado. Não aplique o Blueprint da primeira revisão da tag etapa-08, que previa disco pago: utilize a branch main atual.
+A configuração oficial da Etapa 08 utiliza os recursos Free definidos em `render.yaml` e está incluída na tag `etapa-08`.
 
 ## Conectar o Neon Free e Render Free
 
@@ -61,9 +61,7 @@ Crie uma matéria e tarefa exclusivas de teste; visualize, edite, recarregue, ca
 
 ## Versão
 
-O commit inicial React e a tag etapa-08 já foram enviados. A adaptação gratuita continua na main. A tag identifica o código; o workflow e /api/health confirmam a publicação separadamente.
-
-A versão gratuita verificada é identificada adicionalmente por `etapa-08-gratuita`, preservando a tag inicial sem reescrever o histórico.
+A entrega final da Etapa 08 é identificada pela tag `etapa-08`, incluindo React, a API própria e a hospedagem gratuita com Render Free e Neon Free. A branch main contém essa entrega e sua documentação. O workflow e `/api/health` confirmam a publicação separadamente.
 
 ## Verificações executadas em 08/12/2026
 

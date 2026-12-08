@@ -239,7 +239,7 @@ O workflow `.github/workflows/deploy-pages.yml` instala/testa o backend, testa/c
 
 GitHub Pages não executa a API Express nem o banco. `render.yaml` define somente Render Free, sem disco, usando PostgreSQL persistente no Neon Free. DATABASE_URL permanece privada no backend, e VITE_API_URL recebe apenas o endereço público HTTPS da API. Não é contratado um plano pago nem informado cartão. O SQLite local continua disponível; os dados locais não são apagados ou enviados automaticamente. Instruções e limites em [publicacao.md](publicacao.md).
 
-`npm run preview` serve somente o build estático e não fornece a API. A execução local completa continua disponível pelo Express. A versão online gratuita foi publicada no GitHub Pages, conectada ao Render Free e Neon Free e verificada por uma jornada CRUD real; a tag inicial etapa-08 e a identificação adicional etapa-08-gratuita estão no GitHub.
+`npm run preview` serve somente o build estático e não fornece a API. A execução local completa continua disponível pelo Express. A versão online gratuita foi publicada no GitHub Pages, conectada ao Render Free e Neon Free e verificada por uma jornada CRUD real. A entrega final é identificada pela tag `etapa-08` no GitHub.
 
 ## 10. Testes e resultados reais
 

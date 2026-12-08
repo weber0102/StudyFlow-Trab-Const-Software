@@ -4,6 +4,8 @@ Aplicação acadêmica para organizar matérias, tarefas, prazos e sessões de e
 
 ## Entrega final — Etapa 08
 
+A entrega final, incluindo a publicação gratuita, está identificada pela tag [etapa-08](https://github.com/weber0102/StudyFlow-Trab-Const-Software/tree/etapa-08).
+
 A interface foi componentizada em React, com estado local/compartilhado e comunicação com a API própria. A jornada **consultar → visualizar → criar → editar → excluir** funciona pela interface e grava as operações no banco. A edição completa de tarefas reutiliza o formulário de criação.
 
 A identidade visual, logos clara/escura, menu recolhível, navegação mobile, filtros, indicadores, matérias, check-ins e acesso demonstrativo foram preservados. A implementação anterior foi arquivada em `legacy/etapa-07/`; a aplicação ativa está em `frontend/`.
