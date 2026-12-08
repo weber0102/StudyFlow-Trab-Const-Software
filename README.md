@@ -145,7 +145,7 @@ Resultados verificados na entrega: **19 testes backend, 3 testes de lógica do f
 
 Os testes de navegador iniciam uma API isolada na porta 3108 e um banco temporário; não alteram o banco de uso normal. Para usar Chrome instalado, defina CHROME_PATH; para gerar capturas, defina CAPTURE_EVIDENCE=1 antes do teste. Instruções completas em [docs/etapa-08.md](docs/etapa-08.md).
 
-Há 13 capturas e um registro HTTP real em `docs/evidencias/etapa-08/`. A coleção Postman da Etapa 07 continua disponível para testar o backend independentemente da interface.
+Há 13 capturas da implementação e evidências adicionais de publicação em `docs/evidencias/etapa-08/`. O relatório `github-pages-interface.json` registra CRUD real no Pages, API conectada ao Neon, console sem erros e cinco telas nos três viewports, sem overflow horizontal. A coleção Postman da Etapa 07 continua disponível para testar o backend independentemente da interface.
 
 ## Estrutura do repositório
 

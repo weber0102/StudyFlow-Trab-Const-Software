@@ -1,0 +1,95 @@
+{
+  "executedAt": "2026-12-08T18:18:41.636Z",
+  "app": "https://weber0102.github.io/StudyFlow-Trab-Const-Software/",
+  "api": "https://studyflow-api-46ku.onrender.com/api",
+  "result": "approved",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://studyflow-api-46ku.onrender.com/api/tarefas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://studyflow-api-46ku.onrender.com/api/materias",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "https://studyflow-api-46ku.onrender.com/api/materias",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "url": "https://studyflow-api-46ku.onrender.com/api/tarefas",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "url": "https://studyflow-api-46ku.onrender.com/api/tarefas/917caff1-fefc-4cfa-acd9-960f2476ba5f",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://studyflow-api-46ku.onrender.com/api/tarefas/917caff1-fefc-4cfa-acd9-960f2476ba5f",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "url": "https://studyflow-api-46ku.onrender.com/api/tarefas/917caff1-fefc-4cfa-acd9-960f2476ba5f",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://studyflow-api-46ku.onrender.com/api/materias",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://studyflow-api-46ku.onrender.com/api/tarefas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://studyflow-api-46ku.onrender.com/api/recomendacoes",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://studyflow-api-46ku.onrender.com/api/checkins",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "url": "https://studyflow-api-46ku.onrender.com/api/tarefas/917caff1-fefc-4cfa-acd9-960f2476ba5f",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "url": "https://studyflow-api-46ku.onrender.com/api/materias/5e4828f4-187f-4694-a085-8b2bc9b7a34e",
+      "status": 204
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "pagesChecked": 5,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "pagesChecked": 5,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "pagesChecked": 5,
+      "horizontalOverflow": false
+    }
+  ],
+  "consoleErrors": [],
+  "temporaryRecordsRemoved": true
+}

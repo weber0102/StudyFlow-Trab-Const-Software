@@ -239,7 +239,7 @@ O workflow `.github/workflows/deploy-pages.yml` instala/testa o backend, testa/c
 
 GitHub Pages não executa a API Express nem o banco. `render.yaml` define somente Render Free, sem disco, usando PostgreSQL persistente no Neon Free. DATABASE_URL permanece privada no backend, e VITE_API_URL recebe apenas o endereço público HTTPS da API. Não é contratado um plano pago nem informado cartão. O SQLite local continua disponível; os dados locais não são apagados ou enviados automaticamente. Instruções e limites em [publicacao.md](publicacao.md).
 
-`npm run preview` serve somente o build estático para inspeção e não fornece a API. Para apresentação acadêmica completa sem infraestrutura remota, utilize o Express em localhost. Esta entrega prepara o código/workflow; publicação e tag são ações de versionamento separadas.
+`npm run preview` serve somente o build estático e não fornece a API. A execução local completa continua disponível pelo Express. A versão online gratuita foi publicada no GitHub Pages, conectada ao Render Free e Neon Free e verificada por uma jornada CRUD real; a tag inicial etapa-08 e a identificação adicional etapa-08-gratuita estão no GitHub.
 
 ## 10. Testes e resultados reais
 
@@ -317,6 +317,9 @@ As capturas são reais, geradas durante os testes de navegador em `docs/evidenci
 | `tablet-tarefas.png` | 768 × 1024. | Layout tablet. |
 | `smartphone-tarefas.png` | 390 × 844. | Layout mobile. |
 | `jornada-http.json` | Dados e status efetivamente observados. | Integração, API própria e confirmação final 404. |
+| `publicacao-gratuita-http.json` | 17 operações reais na API Render/Neon. | PostgreSQL, validação, vínculos e CRUD online. |
+| `online-interface.json`, `online-crud.png` | Jornada executada na interface do Render. | Integração real e console sem erros. |
+| `github-pages-interface.json`, `github-pages-online.png` | Jornada no endereço público do GitHub Pages. | CRUD/CORS e cinco telas nos três viewports, sem overflow. |
 
 Para regenerar as evidências no PowerShell:
 
@@ -347,7 +350,7 @@ Se usar Chrome em vez do Chromium instalado pelo Playwright, defina CHROME_PATH 
 | Criação | POST e inclusão da resposta no estado. | TaskEditorPage.jsx, StudyContext.jsx | Evidências 03/04. |
 | Edição | GET de preenchimento e PATCH parcial. | TaskForm.jsx, TaskEditorPage.jsx | Evidências 05/06. |
 | Exclusão | Confirmação e DELETE, remoção após 204. | TasksPage.jsx, ConfirmModal | Evidências 07/08. |
-| Persistência | API e repositories SQLite preservados. | backend/src/ e testes anteriores | Teste multiprocesso e reload da jornada. |
+| Persistência | SQLite local preservado e PostgreSQL gratuito online. | backend/src/database/, repositories/ | Teste multiprocesso local e relatórios de CRUD/reload reais online. |
 | Responsividade | CSS reaproveitado e ajustes React. | styles/ | Três testes de viewport e capturas. |
 
 Os nomes de arquivos da matriz são relativos a frontend/src, salvo indicação de backend ou evidências.
