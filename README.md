@@ -1,152 +1,198 @@
 # StudyFlow
 
-Aplicação web para ajudar estudantes a organizar matérias, tarefas acadêmicas, prazos e o andamento de suas atividades.
+Aplicação acadêmica para organizar matérias, tarefas, prazos e sessões de estudo. A versão final usa **React + Vite → API REST Express → SQLite**, aproveitando a evolução das oito etapas do projeto.
 
-## Problema resolvido
+## Entrega final — Etapa 08
 
-Quem cursa várias disciplinas precisa conciliar trabalhos, exercícios e leituras com datas diferentes. O StudyFlow centraliza essas atividades para facilitar a identificação de prioridades, prazos e pendências.
+A interface foi componentizada em React, com estado local/compartilhado e comunicação com a API própria. A jornada **consultar → visualizar → criar → editar → excluir** funciona pela interface e grava as operações no banco. A edição completa de tarefas reutiliza o formulário de criação.
 
-## Etapa atual
+A identidade visual, logos clara/escura, menu recolhível, navegação mobile, filtros, indicadores, matérias, check-ins e acesso demonstrativo foram preservados. A implementação anterior foi arquivada em `legacy/etapa-07/`; a aplicação ativa está em `frontend/`.
 
-**Etapa 07 — Persistência e CRUD com banco de dados.** A API Node.js + Express agora usa SQLite em arquivo, com matérias relacionadas a tarefas e check-ins, repositories SQL, integridade referencial e persistência comprovada entre reinicializações. A modularização, os temas e o layout responsivo foram mantidos.
+## Funcionalidades
 
-O front-end continua em HTML, CSS e JavaScript puro. O Express serve a interface e a API na mesma origem. Matérias, tarefas e check-ins ficam em `backend/data/studyflow.sqlite`; conta demonstrativa e preferências continuam no navegador.
+- Painel com pendências, concluídas, próximo prazo, próximas tarefas e matérias.
+- Cadastro, detalhes por GET individual, edição de todos os campos, conclusão/reabertura e exclusão de tarefas.
+- Pesquisa por título, matéria/descrição, filtros e ordenação.
+- Confirmação acessível de exclusão e atualização da lista após resposta da API.
+- CRUD de matérias com renomeação e integridade referencial.
+- Bloqueio da exclusão de matérias vinculadas a tarefas ou check-ins.
+- Recomendações e check-ins pela API própria, com histórico persistente.
+- Loading, mensagens de sucesso/erro e retry, sem simular CRUD local.
+- Tema claro/escuro persistido e layout para desktop, tablet e smartphone.
+- Conta demonstrativa local compatível com a versão anterior.
 
-## Funcionalidades implementadas
+## Tecnologias e dependências
 
-- Painel inicial dinâmico com totais de tarefas pendentes, concluídas, próximo prazo, próximas tarefas e matérias ativas.
-- Cadastro de tarefas com validação JavaScript de título, matéria, data de entrega, prioridade, status, limite da descrição e prevenção de duplicidade.
-- CRUD REST de tarefas via `GET`, `POST`, `PATCH` e `DELETE`, com loading, sucesso, erro e nova tentativa.
-- Modo estático legado com tarefas na chave `studyflow-tasks` do `localStorage`, preservado para o GitHub Pages.
-- Pesquisa por título, matéria ou descrição na página de tarefas.
-- Filtros dinâmicos por matéria, status e prioridade.
-- Ordenação por prazo, prioridade ou título.
-- Conclusão e reabertura de tarefas na página **Tarefas**, com atualização imediata da tabela e do painel.
-- Abertura dos detalhes de uma próxima tarefa diretamente pelo painel, sem alterar seu status.
-- Exclusão de tarefas mediante confirmação em modal acessível.
-- Recomendações acadêmicas carregadas por Fetch da API própria, reutilizando o JSON da Etapa 05.
-- Check-in de estudo com validação no navegador e servidor, POST próprio e histórico consultado por GET.
-- Cadastro, renomeação e remoção de matérias persistidas, com reutilização nas tarefas e check-ins.
-- Chaves estrangeiras e bloqueio da exclusão de matérias que possuem tarefas ou check-ins vinculados.
-- Migração versionada, seed opcional idempotente e consultas SQL parametrizadas.
-- Tema claro/escuro persistente e menu lateral responsivo/recolhível.
-- Login demonstrativo local para personalizar a sessão neste navegador.
+- React/React DOM 19.3.1, Vite 8.4.1 e plugin React 6.3.1.
+- HTML semântico, CSS com variáveis, Grid, Flexbox e media queries.
+- Context, hooks, props, callbacks, Fetch e async/await.
+- Node.js 24+, Express 5.3.0 e SQLite nativo (`node:sqlite`).
+- Testes nativos do Node e Playwright 1.65.2 para a interface.
+- Dependências com versões reproduzíveis nos dois package-lock.json.
 
-## Tecnologias
+## Executar a aplicação completa
 
-- HTML5 semântico
-- CSS3 com variáveis, Flexbox, CSS Grid e media queries
-- JavaScript puro com ES Modules, DOM, eventos, `fetch`, `async`/`await`, Promises, `localStorage`, `filter`, `sort`, `map`, `reduce` e `some`
-- Node.js 24+, SQLite com `node:sqlite`, Express 5.3.0, testes HTTP/multiprocesso e coleção Postman
+Pré-requisitos: Node.js 24 ou superior com npm, Git e navegador moderno. Não é necessário instalar um servidor de banco separado.
 
-## Páginas principais
+Clone o projeto e entre na pasta:
 
-| Página | Finalidade |
-| --- | --- |
-| `src/index.html` | Painel com resumo, próximas tarefas, recomendações carregadas por `fetch()` e check-in assíncrono. |
-| `src/tarefas.html` | Busca, filtros, ordenação, conclusão/reabertura e exclusão de tarefas. |
-| `src/nova-tarefa.html` | Cadastro de uma tarefa com validação JavaScript. |
-| `src/materias.html` | Cadastro e gerenciamento das matérias do semestre. |
-| `src/login.html` | Acesso demonstrativo salvo apenas no navegador. |
+```bash
+git clone https://github.com/weber0102/StudyFlow-Trab-Const-Software.git
+cd StudyFlow-Trab-Const-Software
+```
 
-## Como executar
-
-Pré-requisitos: Node.js 24 ou superior e npm. Não é necessário instalar um serviço SQLite separado. A partir da raiz do repositório:
+Instale o backend, prepare o banco e compile a interface:
 
 ```bash
 cd backend
 npm ci
 npm run db:init
 npm run db:seed
-npm run db:check
+cd ../frontend
+npm ci
+npm run build
+cd ../backend
 npm start
 ```
 
-Abra [http://127.0.0.1:3000/](http://127.0.0.1:3000/). Um único processo serve a API e o front-end. Não há etapa de compilação nem necessidade de outro servidor estático. Para desenvolvimento, `npm run dev` acompanha mudanças; para testes, `npm test`.
+Abra **http://127.0.0.1:3000/**. O Express serve o build React e a API na mesma origem.
 
-`db:seed` é opcional: adiciona três matérias e seis tarefas de demonstração uma única vez. Sem seed, cadastre a primeira matéria na interface. `npm start` aplica migrações pendentes, mantém os dados existentes e não repõe registros excluídos. Para alterar a configuração, copie `backend/.env.example` para `backend/.env`. O arquivo do banco e `.env` ficam fora do Git.
+`db:seed` é opcional: insere três matérias e seis tarefas de demonstração uma única vez. Sem seed, cadastre a primeira matéria em Matérias. O banco existente da Etapa 07 é preservado; nenhum comando acima limpa ou recria os registros.
 
-O GitHub Pages continua oferecendo a demonstração estática das etapas anteriores:
+`backend/data/studyflow.sqlite` armazena matérias, tarefas e check-ins. `npm run db:check`, dentro de backend, verifica integridade, vínculos e totais.
 
-[https://weber0102.github.io/StudyFlow-Trab-Const-Software/](https://weber0102.github.io/StudyFlow-Trab-Const-Software/)
+## Desenvolvimento com Vite
 
-O workflow de Pages publica apenas `src/`, sem executar Node. Para demonstrar a API desta etapa, use o endereço do Express acima. A publicação de uma API remota exige hospedagem própria de Node e configuração de URL/CORS. O modo estático continua usando o JSON, o serviço simulado e o armazenamento local anteriores, com indicação na interface.
+Depois de instalar as dependências, use dois terminais:
 
-## Como testar a Etapa 07
+Terminal 1, dentro de backend:
 
-1. Execute o servidor e confira “Tarefas carregadas do servidor” no painel.
-2. Em Nova tarefa, teste um formulário inválido e depois cadastre uma tarefa válida (POST 201).
-3. Em Tarefas, pesquise o título, conclua/reabra (PATCH 200) e exclua com confirmação (DELETE 204).
-4. Abra os detalhes de uma próxima tarefa no painel (GET individual).
-5. Envie um check-in e recarregue a página; o histórico será consultado na API.
-6. Abra DevTools → Network para observar os métodos HTTP e o JSON.
-7. Em Matérias, cadastre/renomeie uma disciplina e tente remover uma matéria com tarefas; a API retorna 409 para proteger o vínculo.
-8. Dentro de `backend`, execute `npm test`: são 16 testes, incluindo três processos reais usando o mesmo arquivo SQLite para comprovar a persistência.
-9. Importe [a coleção Postman da Etapa 07](docs/postman/etapa-07.postman_collection.json): 33 requisições e 70 asserções. `baseUrl` tem padrão `http://127.0.0.1:3000`.
-10. Execute `npm run evidence` para gerar a transcrição do CRUD, reinícios e falha de persistência em banco de teste isolado.
+```bash
+npm run dev
+```
 
-Endpoints principais: `GET /api/tarefas`, `GET /api/tarefas/:id`, `POST /api/tarefas`, `PATCH /api/tarefas/:id`, `DELETE /api/tarefas/:id`.
+Terminal 2, dentro de frontend:
 
-O CRUD de matérias usa os mesmos métodos em `/api/materias` e `/api/materias/:id`. Consulte [docs/etapa-07.md](docs/etapa-07.md) para instruções completas e [o modelo do banco](docs/banco/modelo.md) para atributos, tipos, PK/FK e restrições. A documentação histórica dos contratos da API continua em [docs/etapa-06.md](docs/etapa-06.md).
+```bash
+npm run dev
+```
 
-## Funcionalidades das etapas anteriores
+Abra **http://127.0.0.1:5173/**. Vite encaminha /api ao backend da porta 3000. Para acessar o build sem Vite, utilize a execução completa da seção anterior. `npm run preview` é uma inspeção estática do build e não fornece a API.
 
-1. Abra **Nova tarefa** e tente enviar o formulário vazio ou com um título curto; a mensagem de validação será exibida no próprio formulário.
-2. Cadastre uma tarefa válida. Ela será salva conforme o modo ativo (API ou demonstração local) e poderá ser vista em **Tarefas**.
-3. Em **Tarefas**, digite uma palavra no campo de pesquisa, combine os filtros e altere a ordenação. A tabela e o contador devem mudar sem recarregar a página.
-4. Pesquise um termo inexistente para conferir o estado “Nenhuma tarefa encontrada”.
-5. No painel inicial, observe **Carregando recomendações acadêmicas…**, aguarde os cards e clique em **Atualizar**.
-6. Preencha o check-in com matéria e minutos; observe **Enviando check-in…**, a mensagem de sucesso e o histórico atualizado.
-7. Para demonstrar os erros, abra `index.html?consulta=erro` ou `index.html?envio=erro`.
-8. Em **Tarefas**, clique em **Concluir** ou **Reabrir** para atualizar o status. Confira o reflexo no painel inicial.
-9. No painel inicial, clique no botão ↗ de uma próxima tarefa; confira os detalhes e que o status não foi alterado.
-10. Clique em **Excluir**, confirme ou cancele no modal e observe o resultado na lista.
-11. Em **Matérias**, adicione uma disciplina; ela ficará disponível ao criar uma nova tarefa.
-12. Use o botão de tema e o menu lateral em desktop, tablet ou smartphone para verificar que a responsividade foi preservada.
+## Configuração
 
-O detalhamento dos requisitos, cenários inválidos, matriz e evidências está em [docs/etapa-05.md](docs/etapa-05.md).
+Copie os exemplos apenas se precisar alterar os padrões:
+
+| Arquivo | Variáveis |
+| --- | --- |
+| `backend/.env.example` → `backend/.env` | PORT, HOST, DATABASE_PATH e CORS_ORIGINS. |
+| `frontend/.env.example` → `frontend/.env` | VITE_API_URL, API_PROXY_TARGET e VITE_BASE_PATH. |
+
+A API tem base padrão `/api`. Para um servidor remoto, configure VITE_API_URL com o endereço HTTPS terminado em /api e libere a origem exata no CORS do backend. Variáveis VITE_ são públicas e nunca devem conter segredos.
+
+O arquivo SQLite, os journals, node_modules, o build e os arquivos .env locais estão fora do Git.
+
+## Telas e jornada de apresentação
+
+| Rota | Tela |
+| --- | --- |
+| `/#/inicio` | Painel, próximas tarefas, recomendações e check-in. |
+| `/#/tarefas` | Listagem, busca, filtros, ordenação, status e exclusão. |
+| `/#/tarefas/:id` | Detalhes consultados da API. |
+| `/#/nova-tarefa` | Criação validada. |
+| `/#/tarefas/:id/editar` | Edição preenchida e PATCH dos campos alterados. |
+| `/#/materias` | Cadastro, renomeação e remoção protegida. |
+| `/#/login` | Acesso demonstrativo. |
+
+1. Abra Tarefas e consulte os registros.
+2. Clique Detalhes para visualizar uma tarefa.
+3. Cadastre uma atividade em Nova tarefa e observe sua inclusão automática na lista.
+4. Clique Editar, altere os dados e salve. Confira a mensagem e o registro atualizado.
+5. Clique Excluir, demonstre o cancelamento e depois confirme.
+6. Confira a remoção da lista e o retorno 404 no GET do UUID excluído.
+7. No painel, abra uma próxima tarefa pelo botão ↗; isso não altera seu status.
+8. Teste matérias, check-ins, tema e menu nos três tamanhos de tela.
+
+As URLs HTML antigas são redirecionadas pelo build para a mesma aplicação React.
+
+## Endpoints da API
+
+| Recurso | Operações |
+| --- | --- |
+| /api/health | GET, disponibilidade do banco. |
+| /api/tarefas | GET, POST. |
+| /api/tarefas/:id | GET, PATCH, DELETE. |
+| /api/materias | GET, POST. |
+| /api/materias/:id | GET, PATCH, DELETE. |
+| /api/checkins | GET, POST. |
+| /api/recomendacoes | GET. |
+
+Os contratos, códigos HTTP, validações e restrições estão nas documentações das Etapas 06/07. O modelo relacional continua em [docs/banco/modelo.md](docs/banco/modelo.md).
+
+## Testes e evidências
+
+```bash
+cd backend
+npm test
+cd ../frontend
+npm test
+npx playwright install chromium
+npm run build
+npm run test:e2e
+```
+
+Resultados verificados na entrega: **17 testes backend, 3 testes de lógica do front-end e 9 testes de navegador aprovados**. O backend inclui health check, CORS e a prova de persistência entre três processos reais. O navegador cobre jornada CRUD, falhas, lista vazia, validações, links antigos, funcionalidades preservadas e viewports 1440 × 900, 768 × 1024 e 390 × 844.
+
+Os testes de navegador iniciam uma API isolada na porta 3108 e um banco temporário; não alteram o banco de uso normal. Para usar Chrome instalado, defina CHROME_PATH; para gerar capturas, defina CAPTURE_EVIDENCE=1 antes do teste. Instruções completas em [docs/etapa-08.md](docs/etapa-08.md).
+
+Há 13 capturas e um registro HTTP real em `docs/evidencias/etapa-08/`. A coleção Postman da Etapa 07 continua disponível para testar o backend independentemente da interface.
 
 ## Estrutura do repositório
 
 ```text
-├── docs/                    # documentação e evidências das etapas
-├── backend/                 # API Express, repositories, conexão/migração SQLite e testes
-├── src/
-│   ├── assets/css/          # estilos base, componentes e responsividade
-│   ├── assets/js/           # ES Modules: core, tarefas, serviços, painel, tema e autenticação
-│   ├── assets/data/         # dados JSON usados pela consulta assíncrona
-│   ├── index.html           # painel inicial
-│   ├── tarefas.html         # lista interativa de tarefas
-│   ├── nova-tarefa.html     # formulário de cadastro
-│   ├── materias.html        # gerenciamento de matérias
-│   └── login.html           # acesso demonstrativo
-├── tests/                   # orientação de testes; testes HTTP em backend/test
-└── README.md
+├── frontend/                 # aplicação React + Vite e testes de navegador
+│   ├── public/assets/        # logos e recomendações existentes
+│   ├── src/components/       # componentes reutilizáveis e de domínio
+│   ├── src/pages/            # páginas e coordenação de ações
+│   ├── src/context/          # tarefas, matérias e sessão compartilhadas
+│   ├── src/hooks/            # consultas, envios e navegação
+│   ├── src/services/         # HTTP central e acesso demonstrativo
+│   ├── src/styles/           # CSS reaproveitado e ajustes React
+│   └── test/                 # validações e E2E com banco isolado
+├── backend/                  # API, validações, repositories e SQLite
+├── legacy/etapa-07/          # interface histórica; não é servida
+├── docs/                     # etapas, modelo, coleções e evidências
+├── tests/README.md           # mapa de testes
+└── .github/workflows/        # testes e build para GitHub Pages
 ```
 
-## Limitações conhecidas
+## Publicação e limites
 
-- O arquivo SQLite precisa ser preservado em disco. Excluir o arquivo ou usar uma hospedagem com disco temporário elimina a persistência; para backup simples, pare o servidor e copie o arquivo.
-- Os dados da API são compartilhados entre clientes da mesma instância; não há separação de tarefas por aluno.
-- Conta demonstrativa e preferências usam `localStorage`. Dados locais antigos de tarefas/matérias não são migrados nem apagados automaticamente ao ativar a API.
-- Na versão estática, tarefas e histórico também ficam locais; JSONPlaceholder continua sendo apenas o serviço simulado da Etapa 05.
-- O login é demonstrativo e local; não deve ser usado com senha real nem substitui autenticação de produção.
-- Caso o navegador bloqueie ou limpe o armazenamento local, as tarefas e preferências podem não permanecer disponíveis.
+O workflow do GitHub Pages testa e compila a aplicação React. Publica somente `frontend/dist`, depois de verificar a API e o CORS. O endereço público do projeto é [StudyFlow](https://weber0102.github.io/StudyFlow-Trab-Const-Software/), cuja versão depende do último deploy concluído.
+
+**Pages não executa a API Node nem SQLite.** `render.yaml` prepara o backend com disco persistente de 1 GB. A variável de repositório VITE_API_URL conecta o Pages ao endereço HTTPS real desse serviço. Sem essa variável, o workflow testa o código e mantém a publicação anterior; com a variável, testa `/api/health`, matérias, tarefas e CORS antes de publicar. O React não substitui o banco por dados locais. Consulte [publicação com API persistente](docs/publicacao.md) para configuração, custos e verificações.
+
+O login é demonstrativo/local e não protege as rotas da API. Os registros são compartilhados entre clientes da mesma instância; não há isolamento por aluno. Preferências e sessão permanecem no navegador. Dados locais antigos não são migrados nem apagados automaticamente.
+
+Para backup simples, pare o backend e copie o arquivo SQLite. A persistência depende de manter esse arquivo/disco.
 
 ## Documentação
 
 - [Proposta da Etapa 01](docs/proposta.md)
-- [Documentação da Etapa 02](docs/etapa-02.md)
-- [Documentação da Etapa 03](docs/etapa-03.md)
-- [Documentação da Etapa 04](docs/etapa-04.md)
-- [Documentação da Etapa 05](docs/etapa-05.md)
-- [Documentação da Etapa 06](docs/etapa-06.md)
-- [Documentação da Etapa 07](docs/etapa-07.md)
+- [Etapa 02](docs/etapa-02.md)
+- [Etapa 03](docs/etapa-03.md)
+- [Etapa 04](docs/etapa-04.md)
+- [Etapa 05](docs/etapa-05.md)
+- [Etapa 06](docs/etapa-06.md)
+- [Etapa 07](docs/etapa-07.md)
+- [Etapa 08 e matriz final](docs/etapa-08.md)
+- [Publicação com API e disco persistente](docs/publicacao.md)
 - [Modelo do banco](docs/banco/modelo.md)
-- [Coleção Postman da Etapa 07](docs/postman/etapa-07.postman_collection.json)
-- [Coleção Postman da Etapa 06](docs/postman/etapa-06.postman_collection.json)
-- [Arquitetura e decisões técnicas](docs/arquitetura.md)
-- [Evidências de funcionamento](docs/evidencias.md)
+- [Coleção Postman Etapa 07](docs/postman/etapa-07.postman_collection.json)
+- [Coleção Postman Etapa 06](docs/postman/etapa-06.postman_collection.json)
+- [Arquitetura e decisões](docs/arquitetura.md)
+
+Os documentos anteriores descrevem suas respectivas entregas; os caminhos originais do front-end podem ser consultados nas tags e no arquivo histórico. A execução atual segue este README e a documentação da Etapa 08.
 
 ## Autor
 

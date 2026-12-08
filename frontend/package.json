@@ -1,0 +1,17 @@
+{
+  "name": "studyflow-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/legacy-links.js",
+    "check:api": "node scripts/check-api.js",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": { "react": "19.3.1", "react-dom": "19.3.1" },
+  "devDependencies": { "@vitejs/plugin-react": "6.3.1", "vite": "8.4.1", "@playwright/test": "1.65.2" }
+}

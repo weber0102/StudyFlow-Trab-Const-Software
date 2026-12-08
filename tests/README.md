@@ -1,5 +1,25 @@
 # Testes
 
+## Etapa 08
+
+O backend possui 17 testes, incluindo health check e CORS para o Pages. O front-end acrescenta 3 testes de validação/edição/filtros em `frontend/test/tasks.test.js` e 9 testes de navegador em `frontend/test/e2e/application.spec.js`.
+
+```bash
+cd backend
+npm test
+cd ../frontend
+npm test
+npx playwright install chromium
+npm run build
+npm run test:e2e
+```
+
+Os testes E2E iniciam uma API e um arquivo SQLite isolados na porta 3108, através de `frontend/test/server.mjs`. Cobrem jornada completa, confirmação/cancelamento, erros de consulta/envio/edição/exclusão, atualização do estado, conta demonstrativa, matérias, check-in, navegação anterior e os três viewports. Não alteram o banco de uso normal.
+
+Use `CHROME_PATH` para selecionar um Chrome instalado, ou o Chromium instalado pelo Playwright. `CAPTURE_EVIDENCE=1` grava as capturas e o registro HTTP em `docs/evidencias/etapa-08/`. Consulte `docs/etapa-08.md` para os comandos PowerShell e o detalhamento dos resultados.
+
+## API e banco das etapas anteriores
+
 Os testes estão em `backend/test/` e usam `node:test`, `assert`, Fetch e SQLite nativos do Node.js 24, sem dependências de teste adicionais.
 
 ```bash

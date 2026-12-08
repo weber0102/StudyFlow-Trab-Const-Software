@@ -26,6 +26,17 @@ const startApi = async (context, options = {}) => {
   return { request, base };
 };
 
+test("health confirma acesso ao banco e aceita a origem exata do GitHub Pages", async (context) => {
+  const origin = "https://weber0102.github.io";
+  const { request } = await startApi(context, { allowedOrigins: [origin] });
+  const result = await request("GET", "/api/health", undefined, { Origin: origin });
+  assert.equal(result.status, 200);
+  assert.deepEqual(result.body, { status: "ok", database: "sqlite" });
+  assert.equal(result.headers.get("access-control-allow-origin"), origin);
+  assert.equal(result.headers.get("cache-control"), "no-store");
+  assert.equal((await request("GET", "/api/health", undefined, { Origin: "https://outra.example" })).status, 403);
+});
+
 test("CRUD completo por HTTP: lista vazia, POST, GET individual, PATCH, DELETE e 404", async (context) => {
   const { request } = await startApi(context);
   assert.deepEqual((await request("GET", "/api/tarefas")).body, []);

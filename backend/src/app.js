@@ -37,16 +37,16 @@ export const createApp = ({ database = openDatabase(), allowedOrigins = [], repo
     next();
   });
   app.use("/api", express.json({ limit: "16kb", strict: false }));
+  app.get("/api/health", (request, response) => {
+    database.prepare("SELECT version FROM schema_migrations LIMIT 1").get();
+    response.json({ status: "ok", database: "sqlite" });
+  });
   app.use("/api/tarefas", createTaskRouter(createTaskService(tasks, subjects)));
   app.use("/api/materias", createSubjectRouter(createSubjectService(subjects)));
   app.use("/api", createStudyRouter(createStudyService(checkins, subjects)));
   app.use("/api", (request, response, next) => next(new HttpError(404, "ROTA_NAO_ENCONTRADA", "Rota da API não encontrada.")));
 
-  // O Pages usa o arquivo estático; o servidor ativa a API na mesma origem.
-  app.get("/assets/js/services/config.js", (request, response) => {
-    response.set("Cache-Control", "no-store").type("application/javascript").send('export const API_BASE_URL = "/api";\nexport const isApiMode = true;\n');
-  });
-  app.use(express.static(fileURLToPath(new URL("../../src", import.meta.url)), { maxAge: 0 }));
+  app.use(express.static(fileURLToPath(new URL("../../frontend/dist", import.meta.url)), { maxAge: 0 }));
   app.use((request, response, next) => next(new HttpError(404, "ROTA_NAO_ENCONTRADA", "Página não encontrada.")));
   app.use(errorHandler);
   return app;

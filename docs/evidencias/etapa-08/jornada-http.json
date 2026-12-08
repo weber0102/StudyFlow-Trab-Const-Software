@@ -1,0 +1,66 @@
+{
+  "executedAt": "2026-12-07T19:20:35.355Z",
+  "created": {
+    "id": "478eb128-f05f-49a4-9812-b0223c72f00e",
+    "title": "Preparar apresentação final",
+    "subject": "Construção de Software",
+    "subjectId": "a6a0df64-3395-48f8-948d-197acfe13a5d",
+    "description": "Revisar os conceitos e apresentar a aplicação integrada.",
+    "dueDate": "2099-12-10",
+    "priority": "media",
+    "status": "pendente",
+    "createdAt": "2026-12-07T19:20:34.033Z",
+    "updatedAt": null
+  },
+  "updated": {
+    "id": "478eb128-f05f-49a4-9812-b0223c72f00e",
+    "title": "Apresentação final revisada",
+    "subject": "Construção de Software",
+    "subjectId": "a6a0df64-3395-48f8-948d-197acfe13a5d",
+    "description": "Revisar os conceitos e apresentar a aplicação integrada.",
+    "dueDate": "2099-12-10",
+    "priority": "alta",
+    "status": "pendente",
+    "createdAt": "2026-12-07T19:20:34.033Z",
+    "updatedAt": "2026-12-07T19:20:34.659Z"
+  },
+  "deletionStatus": 404,
+  "operations": [
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tarefas"
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tarefas/00000000-0000-4000-8000-000000000006"
+    },
+    {
+      "method": "POST",
+      "status": 201,
+      "path": "/api/tarefas"
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tarefas"
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tarefas/478eb128-f05f-49a4-9812-b0223c72f00e"
+    },
+    {
+      "method": "PATCH",
+      "status": 200,
+      "path": "/api/tarefas/478eb128-f05f-49a4-9812-b0223c72f00e"
+    },
+    {
+      "method": "DELETE",
+      "status": 204,
+      "path": "/api/tarefas/478eb128-f05f-49a4-9812-b0223c72f00e"
+    }
+  ],
+  "consoleErrors": []
+}

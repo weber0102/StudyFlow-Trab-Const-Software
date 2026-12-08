@@ -1,0 +1,126 @@
+/* Ajustes da aplicação componentizada; os estilos e breakpoints anteriores foram reaproveitados. */
+[hidden] {
+  display: none !important;
+}
+#root {
+  min-height: 100vh;
+}
+main:focus {
+  outline: none;
+}
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: -5rem;
+  left: 1rem;
+  padding: 1rem;
+  background: var(--surface-solid);
+  color: var(--primary-deep);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+.feedback-block {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-solid);
+  overflow-wrap: anywhere;
+}
+.feedback-block p {
+  margin: 0;
+}
+.feedback-block .button {
+  margin-top: 0.75rem;
+}
+.feedback-block.is-error {
+  background: var(--danger-soft);
+}
+.feedback-block.is-success {
+  background: var(--success-soft);
+}
+.task-panel .feedback-block {
+  margin-inline: var(--space-5);
+}
+.task-table {
+  table-layout: fixed;
+  min-width: 54rem;
+}
+.task-table th:nth-child(1) {
+  width: 22%;
+}
+.task-table th:nth-child(2) {
+  width: 17%;
+}
+.task-table th:nth-child(3) {
+  width: 11%;
+}
+.task-table th:nth-child(4),
+.task-table th:nth-child(5) {
+  width: 12%;
+}
+.task-table th:last-child {
+  width: 26%;
+}
+.task-table td {
+  overflow-wrap: anywhere;
+}
+.task-actions {
+  align-items: flex-start;
+}
+.task-action {
+  box-shadow: none;
+}
+.task-details-card {
+  max-width: 54rem;
+}
+.task-details__description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.subject-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+.subject-item .task-actions {
+  flex-wrap: wrap;
+}
+.task-modal__dialog .feedback-block p {
+  color: inherit;
+}
+.task-modal__dialog:focus {
+  outline: none;
+}
+.page-shell > .feedback-block:first-child {
+  margin-top: 0;
+}
+@media (max-width: 37.5rem) {
+  .task-table {
+    min-width: 0;
+  }
+  .task-table .task-actions-cell {
+    display: block;
+  }
+  .task-table .task-actions-cell::before {
+    display: block;
+    margin-bottom: var(--space-2);
+  }
+  .task-actions {
+    width: 100%;
+  }
+  .task-actions > * {
+    flex: 1 1 100%;
+  }
+  .subject-item .task-actions > * {
+    flex-basis: auto;
+  }
+  .feedback-block {
+    padding: var(--space-4);
+  }
+}

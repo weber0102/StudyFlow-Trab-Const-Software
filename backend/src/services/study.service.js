@@ -4,7 +4,7 @@ import { validateCheckin } from "../validation.js";
 import { resolveSubject } from "./subject.service.js";
 
 export const createStudyService = (checkins, subjects) => ({
-  recommendations: () => JSON.parse(readFileSync(new URL("../../../src/assets/data/recomendacoes-estudo.json", import.meta.url), "utf8")),
+  recommendations: () => JSON.parse(readFileSync(new URL("../../../frontend/public/assets/data/recomendacoes-estudo.json", import.meta.url), "utf8")),
   listCheckins: checkins.list,
   createCheckin(body) {
     const fields = validateCheckin(body);

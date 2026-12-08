@@ -8,3 +8,7 @@ backend/data/
 *.sqlite-wal
 *.sqlite-shm
 .env
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/.env.local

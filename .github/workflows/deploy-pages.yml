@@ -26,15 +26,53 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configurar GitHub Pages
+        if: ${{ vars.VITE_API_URL != '' }}
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+
+      - name: Testar API e persistência
+        run: npm ci && npm test
+        working-directory: backend
+
+      - name: Instalar dependências da interface
+        run: npm ci
+        working-directory: frontend
+
+      - name: Testar e compilar a aplicação React
+        run: npm test && npm run build
+        working-directory: frontend
+        env:
+          VITE_BASE_PATH: /StudyFlow-Trab-Const-Software/
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+
+      - name: Verificar API publicada e CORS
+        if: ${{ vars.VITE_API_URL != '' }}
+        run: npm run check:api
+        working-directory: frontend
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+
+      - name: Manter site atual enquanto a API não está configurada
+        if: ${{ vars.VITE_API_URL == '' }}
+        run: echo "Código testado e compilado. Publicação do Pages aguardando VITE_API_URL; versão anterior mantida." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Enviar site estático
+        if: ${{ vars.VITE_API_URL != '' }}
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./src
+          path: ./frontend/dist
 
       - name: Publicar site
+        if: ${{ vars.VITE_API_URL != '' }}
         id: deployment
         uses: actions/deploy-pages@v4

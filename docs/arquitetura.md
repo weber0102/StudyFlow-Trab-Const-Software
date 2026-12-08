@@ -47,3 +47,15 @@ A fonte em memória foi substituída por SQLite em arquivo. `database/connection
 Matérias passaram ao banco e possuem duas relações 1:N: tarefas e check-ins. Chaves estrangeiras e ON DELETE RESTRICT impedem excluir disciplinas em uso. Tarefas continuam retornando o campo textual `subject` por JOIN, além de `subjectId`. O seed é opcional, transacional e registrado uma única vez.
 
 A interface aguarda a consulta de matérias antes de preencher os formulários e utiliza GET/POST/PATCH/DELETE no catálogo. Conta demonstrativa e preferências permanecem locais. A persistência foi verificada encerrando e iniciando processos reais do servidor sobre o mesmo arquivo. O esquema, as instruções e os resultados estão em [etapa-07.md](etapa-07.md) e [banco/modelo.md](banco/modelo.md).
+
+## Evolução implementada — Etapa 08
+
+O front-end ativo está em `frontend/`, com React e Vite. A interface anterior foi preservada em `legacy/etapa-07/`; ela não é servida nem publicada pelo workflow atual. Estilos, logos, telas e funcionalidades foram reaproveitados.
+
+Páginas coordenam componentes de apresentação e formulários. Props e callbacks conectam ações; Context compartilha tarefas/matérias e a sessão demonstrativa. Hooks cuidam de consultas, loading, erros e mutações. `services/api.js` centraliza HTTP e a URL da API própria. A criação e a edição utilizam o mesmo TaskForm, com PATCH parcial para edição.
+
+A API, o banco e os relacionamentos foram preservados. O Express serve `frontend/dist`, e Vite usa proxy de /api no desenvolvimento. O workflow compila o build para Pages, que depende de uma API remota configurada para funcionar online. A execução local do Express reúne interface, API e SQLite.
+
+Componentes, estados, jornada, resultados de testes e configuração estão documentados em [etapa-08.md](etapa-08.md).
+
+`render.yaml` descreve a API com disco persistente e `/api/health` verifica acesso ao banco. O workflow do Pages mantém a versão anterior sem VITE_API_URL e, quando configurada, exige verificação da API e CORS antes da publicação. O procedimento está em [publicacao.md](publicacao.md).
