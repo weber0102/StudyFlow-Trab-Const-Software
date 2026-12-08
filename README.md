@@ -174,6 +174,8 @@ O workflow do GitHub Pages testa e compila a aplicação React. Publica somente 
 
 O login é demonstrativo/local e não protege as rotas da API. Os registros são compartilhados entre clientes da mesma instância; não há isolamento por aluno. Preferências e sessão permanecem no navegador. Dados locais antigos não são migrados nem apagados automaticamente.
 
+API gratuita publicada: [health check PostgreSQL](https://studyflow-api-46ku.onrender.com/api/health). A jornada real de criação/consulta/edição/exclusão foi verificada por HTTP e pela interface no Render, com remoção dos registros de teste e console sem erros. Evidências em `docs/evidencias/etapa-08/publicacao-gratuita-http.json`, `online-interface.json` e `online-crud.png`.
+
 Para backup simples, pare o backend e copie o arquivo SQLite. A persistência depende de manter esse arquivo/disco.
 
 ## Documentação

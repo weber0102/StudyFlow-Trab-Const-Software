@@ -62,3 +62,11 @@ Crie uma matéria e tarefa exclusivas de teste; visualize, edite, recarregue, ca
 ## Versão
 
 O commit inicial React e a tag etapa-08 já foram enviados. A adaptação gratuita continua na main. A tag identifica o código; o workflow e /api/health confirmam a publicação separadamente.
+
+## Verificações executadas em 08/12/2026
+
+- API real: https://studyflow-api-46ku.onrender.com/api, health com PostgreSQL.
+- Render mostrou plano Free; Neon mostrou Free plan e expiração Never.
+- Auditoria HTTP real aprovou 17 operações, incluindo CRUD, duplicidade, validação e proteção de vínculos. Registros temporários removidos. Relatório: `evidencias/etapa-08/publicacao-gratuita-http.json`.
+- Jornada pela interface publicada no Render aprovada: cadastro de matéria/tarefa, detalhes, edição, reload, confirmação/cancelamento e exclusão. Sem erros de console. Relatório: `evidencias/etapa-08/online-interface.json`, captura `online-crud.png`.
+- A publicação do Pages usa jobs separados de build/deploy e nome de artefato por execução/tentativa para evitar indisponibilidade imediata e duplicidade após retry.

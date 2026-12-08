@@ -1,0 +1,66 @@
+{
+  "executedAt": "2026-12-08T18:14:06.957Z",
+  "origin": "https://studyflow-api-46ku.onrender.com",
+  "taskId": "fc33830d-0f82-4b00-8daf-0aaeeb634c80",
+  "subjectId": "afe0418d-1740-4d55-bd88-bfdea204e83e",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/materias",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tarefas",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/materias",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/tarefas",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/tarefas/fc33830d-0f82-4b00-8daf-0aaeeb634c80",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tarefas/fc33830d-0f82-4b00-8daf-0aaeeb634c80",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/tarefas/fc33830d-0f82-4b00-8daf-0aaeeb634c80",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tarefas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/materias",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tarefas/fc33830d-0f82-4b00-8daf-0aaeeb634c80",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/materias/afe0418d-1740-4d55-bd88-bfdea204e83e",
+      "status": 204
+    }
+  ],
+  "consoleErrors": [],
+  "result": "approved",
+  "temporaryRecordsRemoved": true
+}

@@ -1,0 +1,118 @@
+{
+  "executedAt": "2026-12-08T18:11:07.686Z",
+  "api": "https://studyflow-api-46ku.onrender.com/api",
+  "database": "postgresql",
+  "createdTask": {
+    "id": "65634639-ab4b-4d20-863f-6515438f7257",
+    "title": "Verificar publicacao gratuita",
+    "subject": "Auditoria online 1796753459092",
+    "subjectId": "aafc4fbe-ba9b-4ab0-95a6-49e67bfbce6f",
+    "description": "Registro temporario de auditoria da integracao real.",
+    "dueDate": "2099-12-10",
+    "priority": "media",
+    "status": "pendente",
+    "createdAt": "2026-12-08T18:10:59.419Z",
+    "updatedAt": null
+  },
+  "updatedTask": {
+    "id": "65634639-ab4b-4d20-863f-6515438f7257",
+    "title": "Publicacao gratuita verificada",
+    "subject": "Auditoria online 1796753459092",
+    "subjectId": "aafc4fbe-ba9b-4ab0-95a6-49e67bfbce6f",
+    "description": "Registro temporario de auditoria da integracao real.",
+    "dueDate": "2099-12-10",
+    "priority": "alta",
+    "status": "concluida",
+    "createdAt": "2026-12-08T18:10:59.419Z",
+    "updatedAt": "2026-12-08T18:11:01.945Z"
+  },
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/materias",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/materias",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/tarefas",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "/tarefas",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/tarefas",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/tarefas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tarefas/65634639-ab4b-4d20-863f-6515438f7257",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/tarefas/65634639-ab4b-4d20-863f-6515438f7257",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tarefas/65634639-ab4b-4d20-863f-6515438f7257",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/materias/aafc4fbe-ba9b-4ab0-95a6-49e67bfbce6f",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/tarefas/abc",
+      "status": 400
+    },
+    {
+      "method": "GET",
+      "path": "/checkins",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/recomendacoes",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/tarefas/65634639-ab4b-4d20-863f-6515438f7257",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/tarefas/65634639-ab4b-4d20-863f-6515438f7257",
+      "status": 404
+    },
+    {
+      "method": "DELETE",
+      "path": "/materias/aafc4fbe-ba9b-4ab0-95a6-49e67bfbce6f",
+      "status": 204
+    }
+  ],
+  "result": "approved",
+  "temporaryRecordsRemoved": true
+}
