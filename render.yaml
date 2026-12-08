@@ -1,9 +1,9 @@
-# Cria um serviço pago e disco persistente; revise os custos no Render antes de aplicar.
+# Somente Free. Não adicione disco, cartão ou plano pago.
 services:
   - type: web
     name: studyflow-api
     runtime: node
-    plan: starter
+    plan: free
     repo: https://github.com/weber0102/StudyFlow-Trab-Const-Software
     branch: main
     autoDeployTrigger: commit
@@ -17,15 +17,15 @@ services:
         value: production
       - key: HOST
         value: 0.0.0.0
-      - key: DATABASE_PATH
-        value: /var/data/studyflow.sqlite
+      - key: TZ
+        value: America/Sao_Paulo
+      - key: DATABASE_URL
+        sync: false
+      - key: REQUIRE_EXTERNAL_DATABASE
+        value: "true"
       - key: CORS_ORIGINS
         value: https://weber0102.github.io
       - key: VITE_API_URL
         value: /api
       - key: VITE_BASE_PATH
         value: ./
-    disk:
-      name: studyflow-data
-      mountPath: /var/data
-      sizeGB: 1

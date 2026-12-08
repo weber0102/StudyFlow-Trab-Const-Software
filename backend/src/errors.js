@@ -34,6 +34,12 @@ export const errorHandler = (error, request, response, next) => {
     }
   }
   if (!(error instanceof HttpError)) {
+    if (error.code === "23505") error = new HttpError(409, "DADOS_DUPLICADOS", "Já existe um registro com estes dados.");
+    else if (error.code === "23503") error = new HttpError(409, "RELACIONAMENTO_INVALIDO", "A matéria está em uso ou não existe. Confira os vínculos antes de continuar.");
+    else if (["23502", "23514", "22P02", "22007", "22008"].includes(error.code)) error = new HttpError(400, "DADOS_INVALIDOS", "Os dados não atendem às restrições do banco.");
+    else if (/^(08|53|57)/.test(error.code || "") || ["ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "ENOTFOUND"].includes(error.code)) error = new HttpError(503, "PERSISTENCIA_INDISPONIVEL", "Não foi possível acessar o banco de dados. Tente novamente em instantes.");
+  }
+  if (!(error instanceof HttpError)) {
     console.error("Falha inesperada na API:", error);
     error = new HttpError(500, "ERRO_INTERNO", "Erro interno do servidor.");
   }

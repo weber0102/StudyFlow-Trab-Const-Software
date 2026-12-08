@@ -17,7 +17,7 @@ const request = async (path, { signal, ...options } = {}) => {
   const abort = () => controller.abort();
   if (signal?.aborted) controller.abort();
   signal?.addEventListener("abort", abort, { once: true });
-  const timeout = setTimeout(abort, 12000);
+  const timeout = setTimeout(abort, /^https:\/\//.test(API_URL) ? 90000 : 12000);
   try {
     const response = await fetch(`${API_URL}${path}`, {
       cache: "no-store",

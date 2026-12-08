@@ -58,4 +58,4 @@ A API, o banco e os relacionamentos foram preservados. O Express serve `frontend
 
 Componentes, estados, jornada, resultados de testes e configuração estão documentados em [etapa-08.md](etapa-08.md).
 
-`render.yaml` descreve a API com disco persistente e `/api/health` verifica acesso ao banco. O workflow do Pages mantém a versão anterior sem VITE_API_URL e, quando configurada, exige verificação da API e CORS antes da publicação. O procedimento está em [publicacao.md](publicacao.md).
+`render.yaml` descreve somente Render Free com PostgreSQL persistente no Neon Free. O SQLite local e seus repositories permanecem disponíveis. Services/controllers aguardam os dois drivers; a seleção online depende de DATABASE_URL e não admite fallback para SQLite efêmero. O workflow mantém o site anterior sem VITE_API_URL e exige health, listas e CORS antes da publicação. O procedimento e os limites gratuitos estão em [publicacao.md](publicacao.md).

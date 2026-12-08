@@ -2,7 +2,7 @@
 
 ## 1. Objetivo e diagnóstico
 
-A interface final do StudyFlow foi migrada para React, mantendo a API REST Express e o banco SQLite das Etapas 06 e 07. O recurso escolhido para a jornada obrigatória é **tarefa**, diretamente relacionado ao planejamento acadêmico.
+A interface final do StudyFlow foi migrada para React, mantendo a API REST Express e o SQLite local das Etapas 06 e 07. A publicação sem cobrança acrescenta PostgreSQL no Neon Free, com os mesmos contratos e relacionamentos. O recurso escolhido para a jornada obrigatória é **tarefa**, diretamente relacionado ao planejamento acadêmico.
 
 Antes da migração, cinco páginas HTML compartilhavam CSS e módulos JavaScript que renderizavam elementos manualmente no DOM. A API já tinha GET de lista/individual, POST, PATCH e DELETE de tarefas e matérias, além de recomendações e check-ins. O SQLite já armazenava matérias 1:N tarefas e matérias 1:N check-ins com integridade referencial. Nenhuma tabela foi recriada ou substituída por arrays locais.
 
@@ -94,6 +94,8 @@ Os caminhos abreviados da tabela são relativos a `frontend/src/`, exceto os exp
 
 No backend, `src/app.js` foi adaptado para servir `frontend/dist` e oferecer GET `/api/health` para verificar disponibilidade do banco na publicação. `services/study.service.js` passou a ler as recomendações em seu novo caminho. Os contratos anteriores, validações, repositories, migrations, seed, arquivo SQLite e regras de integridade foram mantidos. O health check e o CORS têm teste em `backend/test/api.test.js`.
 
+A continuação para hospedagem gratuita acrescentou `backend/src/database/postgres.js`, a migration `001-postgres.sql` e `repositories/postgres.repositories.js`. Services/controllers passaram a usar async/await também com SQLite, sem alterar os contratos. `server.js` seleciona PostgreSQL somente com DATABASE_URL; REQUIRE_EXTERNAL_DATABASE impede iniciar com armazenamento efêmero na nuvem. As migrations/repositories SQLite permanecem disponíveis. DATABASE_URL não pertence ao frontend nem ao Git.
+
 ## 5. Organização dos componentes e gerenciamento de estado
 
 Os componentes são funções que retornam JSX. Eles recebem dados por props e eventos por callbacks. Não montam listas com createElement ou innerHTML. O React renderiza o conteúdo a partir dos valores atuais do estado.
@@ -147,7 +149,7 @@ Base padrão: `/api`. Configuração central em `frontend/src/services/api.js` a
 | `/api/recomendacoes` | GET próprio, preservando o conteúdo estático anterior. |
 | `/api/checkins` | GET de histórico e POST persistente. |
 
-As chamadas HTTP não ficam espalhadas pelos componentes. `api.js` concentra o Fetch, conteúdo JSON, timeout de 12 segundos, erros de conexão, mensagens de validação do servidor e resposta 204 sem corpo.
+As chamadas HTTP não ficam espalhadas pelos componentes. `api.js` concentra Fetch, JSON, timeout de 12 segundos local/90 segundos para API HTTPS, erros de conexão, mensagens de validação e resposta 204. O prazo remoto permite o início do Render Free; mutações não são reenviadas automaticamente.
 
 Em desenvolvimento, o navegador acessa Vite em `http://127.0.0.1:5173`; o proxy de `/api` encaminha ao backend em `http://127.0.0.1:3000`. No build servido pelo Express, front-end e API têm a mesma origem. CORS da Etapa 06 continua disponível para uma API em outra origem, com lista exata em `CORS_ORIGINS`.
 
@@ -235,7 +237,7 @@ Abra `http://127.0.0.1:5173/`. `frontend/.env.example` documenta VITE_API_URL, A
 
 O workflow `.github/workflows/deploy-pages.yml` instala/testa o backend, testa/compila React e envia `frontend/dist`, com o base path do repositório. Sem VITE_API_URL, preserva o site anterior. Quando a variável está configurada, `frontend/scripts/check-api.js` verifica HTTPS, health check, listas e CORS antes de autorizar a publicação.
 
-GitHub Pages não executa a API Express nem SQLite. `render.yaml` define um serviço Node no plano Starter com disco persistente de 1 GB em `/var/data`, HOST público e origem do Pages no CORS. A criação exige conta Render conectada e aprovação do plano pago. A variável de repositório `VITE_API_URL` recebe o endpoint HTTPS real terminado em `/api`, sem inventar um endereço antes da criação do serviço. Instruções em [publicacao.md](publicacao.md).
+GitHub Pages não executa a API Express nem o banco. `render.yaml` define somente Render Free, sem disco, usando PostgreSQL persistente no Neon Free. DATABASE_URL permanece privada no backend, e VITE_API_URL recebe apenas o endereço público HTTPS da API. Não é contratado um plano pago nem informado cartão. O SQLite local continua disponível; os dados locais não são apagados ou enviados automaticamente. Instruções e limites em [publicacao.md](publicacao.md).
 
 `npm run preview` serve somente o build estático para inspeção e não fornece a API. Para apresentação acadêmica completa sem infraestrutura remota, utilize o Express em localhost. Esta entrega prepara o código/workflow; publicação e tag são ações de versionamento separadas.
 
@@ -250,7 +252,7 @@ cd ../frontend
 npm test
 ```
 
-Resultado observado: **17 testes do backend aprovados**, incluindo health check/CORS e o teste de persistência com três processos reais, e **3 testes do front-end aprovados**, cobrindo validação, edição parcial e pesquisa/filtros/ordenação.
+Resultado observado: **19 testes do backend aprovados**, incluindo health/CORS, bloqueio de armazenamento efêmero, tradução de erros PostgreSQL e persistência SQLite com três processos reais; **3 testes do front-end aprovados**, cobrindo validação, edição parcial e filtros. Os testes locais não são apresentados como uma conexão PostgreSQL real; essa conexão é conferida separadamente na publicação.
 
 ### Testes no navegador
 

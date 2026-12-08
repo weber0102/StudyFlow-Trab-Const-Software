@@ -1,63 +1,64 @@
-# Publicação da Etapa 08 com API e SQLite persistente
+# Publicação gratuita da Etapa 08
 
-O GitHub Pages entrega React. O Render executa a API Express e mantém o SQLite em disco persistente. Os contratos e o modelo de dados das etapas anteriores continuam os mesmos.
+Arquitetura: **React no GitHub Pages → API Express no Render Free → PostgreSQL no Neon Free**. Localmente, o SQLite da Etapa 07 continua funcionando. Nenhum plano pago, disco pago ou cartão deve ser utilizado.
 
-## Configuração revisável
+## Persistência e configuração
 
-O arquivo [render.yaml](../render.yaml) define:
+O filesystem do Render Free é efêmero; o banco online fica no Neon Free. O SQLite existente não é removido, convertido ou enviado automaticamente à nuvem. Cada ambiente mantém seus próprios registros. Endpoints, IDs UUID, JSON, validações e relacionamentos foram preservados.
 
-| Item | Valor |
+`backend/src/repositories/postgres.repositories.js` contém SQL parametrizado. Services e controllers aguardam os drivers assíncronos; os repositories SQLite existentes continuam disponíveis. `backend/src/database/postgres.js` aplica a migration PostgreSQL em transação, usa pooling e TLS com validação de certificado.
+
+| Configuração em render.yaml | Valor |
 | --- | --- |
-| Serviço | studyflow-api, runtime Node.js 24.22.3 |
-| Plano | Starter, pago |
-| Disco | 1 GB, montado em /var/data |
-| Banco | /var/data/studyflow.sqlite |
-| Rede | HOST=0.0.0.0 e PORT fornecida pelo Render |
-| CORS | Somente https://weber0102.github.io, além da mesma origem |
-| Build | Instala backend/frontend e compila React |
+| Serviço | studyflow-api, Node.js 24.22.3 |
+| Plano | Free, sem disco |
+| Banco | DATABASE_URL privada do Neon |
+| Proteção | REQUIRE_EXTERNAL_DATABASE=true impede SQLite efêmero na nuvem |
+| Rede | HOST=0.0.0.0 e PORT do Render |
+| CORS | https://weber0102.github.io e mesma origem do serviço |
+| Fuso | America/Sao_Paulo |
+| Build | npm ci --prefix backend && npm ci --prefix frontend --include=dev && npm run build --prefix frontend |
 | Início | npm start --prefix backend |
-| Saúde | GET /api/health consulta a tabela de migrações |
-| Atualização | Deploy a cada commit na main |
+| Saúde | GET /api/health retorna status ok e database postgresql |
 
-Este arquivo não cria um serviço sozinho. A aplicação do Blueprint depende de acesso ao Render e confirmação do custo. Na consulta de 08/12/2026, a referência era US$ 7/mês para o serviço e US$ 0,25/mês por GB de disco, base de US$ 7,25/mês para esta configuração, sujeita a impostos, uso adicional e preços exibidos na conta. Não se deve aplicar sem aprovação do titular.
+O serviço pago inicialmente considerado não foi criado. Não aplique o Blueprint da primeira revisão da tag etapa-08, que previa disco pago: utilize a branch main atual.
 
-Referências: [Express no Render](https://render.com/docs/deploy-node-express-app), [discos persistentes](https://render.com/docs/disks), [preços](https://render.com/pricing) e [referência de preços de instância/disco](https://render.com/hosting/ghost).
+## Conectar o Neon Free e Render Free
 
-## Publicar o backend
+1. Entre no Neon, mantenha o plano Free e crie um projeto exclusivo para StudyFlow, sem cartão.
+2. Copie a conexão com pooling para a variável privada DATABASE_URL do Render. Não coloque essa conexão no chat, Git, VITE_API_URL ou capturas.
+3. No Render, abra New → Blueprint e selecione a branch main deste repositório.
+4. Confira plan: free e ausência de disk/outros recursos. Informe DATABASE_URL no campo privado solicitado pelo Blueprint.
+5. Se aparecer pedido de cartão ou custo, interrompa: esta configuração deve ser gratuita.
+6. Acompanhe o build e o health check. Copie a URL HTTPS efetivamente atribuída.
+7. Consulte /api/health. A resposta online esperada é {"status":"ok","database":"postgresql"}.
 
-1. Conecte a conta Render ao repositório GitHub e abra um novo Blueprint usando este repositório e a branch main.
-2. Confira serviço Starter e disco de 1 GB. Autorize os custos somente depois de revisar o resumo.
-3. Aplique o Blueprint. O build precisa finalizar e o health check ficar saudável.
-4. Copie a URL HTTPS efetivamente atribuída ao serviço. Não presuma que o nome solicitado estará disponível.
-5. Abra a URL com `/api/health`; a resposta esperada é `{"status":"ok","database":"sqlite"}`.
+A migration `backend/src/database/migrations/001-postgres.sql` mantém matérias 1:N tarefas e matérias 1:N check-ins, UUID, UNIQUE, NOT NULL, CHECK e ON DELETE RESTRICT. Reiniciar não recria as tabelas. O banco começa vazio; cadastre a primeira matéria pela interface. O seed local não é executado no PostgreSQL.
 
-O mesmo serviço também oferece o build React na raiz. O banco é criado/migrado no primeiro início, com as mesmas tabelas da Etapa 07. Um banco novo começa vazio; cadastre a primeira matéria e tarefa pela interface. O seed de demonstração é opcional, via `npm run db:seed --prefix backend` no ambiente do serviço. O arquivo local não é enviado automaticamente ao servidor nem ao GitHub.
+O Render também entrega React na raiz. Um repositório público sem integração com o Git provider pode exigir sincronização/deploy manual; não presuma auto-deploy sem verificar a conexão.
 
-O disco deve permanecer associado ao serviço. Um plano gratuito com filesystem efêmero não mantém o SQLite entre reinícios e deploys. Para preservar os dados do servidor, não exclua o serviço/disco; mantenha backups do arquivo com o processo parado.
+## Conectar o Pages
 
-## Conectar o GitHub Pages
+1. No GitHub, abra Settings → Secrets and variables → Actions → Variables.
+2. Defina VITE_API_URL com a URL pública HTTPS do Render terminada em /api, sem senha de banco.
+3. Execute Publicar StudyFlow no GitHub Pages.
+4. O workflow testa API/SQLite e React, compila e executa npm run check:api.
+5. HTTPS, health, listas JSON e CORS precisam ser aprovados antes da publicação.
 
-1. No repositório, abra Settings → Secrets and variables → Actions → Variables.
-2. Crie ou atualize `VITE_API_URL` com a URL HTTPS real do Render terminada em `/api`.
-3. Execute novamente o workflow Publicar StudyFlow no GitHub Pages ou envie um novo commit na main.
-4. O workflow testa a API/banco e React, compila o frontend e executa `npm run check:api`.
-5. O verificador consulta health, matérias e tarefas com a origem do Pages, exige HTTP 200, formato correto e cabeçalho CORS exato.
-6. Somente depois dessas verificações o artefato é enviado e o site publicado.
+Sem VITE_API_URL, o site anterior é mantido. Uma API indisponível ou CORS incorreto interrompe a publicação. O health inicial espera até 90 segundos para permitir o início gratuito.
 
-Sem a variável configurada, o workflow mantém o site anterior e registra a pendência no resumo. Uma API indisponível ou com CORS incorreto interrompe a publicação, preservando a versão existente.
+## Limites e demonstração
 
-## Conferir a entrega online
+Na consulta de 08/12/2026, Render Free suspende a API após 15 minutos sem tráfego e pode levar cerca de um minuto para reiniciar. O cliente HTTPS espera até 90 segundos, mantendo loading/erro/retry. Mutações não são reenviadas automaticamente. Abra a aplicação antes da apresentação.
 
-1. Abra o Pages e confira na aba Network se GET tarefas/matérias aponta ao Render.
-2. Cadastre uma matéria com nome exclusivo para o teste.
-3. Crie uma tarefa, abra detalhes, edite e recarregue para verificar persistência.
-4. Cancele uma exclusão; depois confirme e confira a remoção.
-5. Remova a matéria criada para o teste, depois de remover sua tarefa.
-6. Reinicie o serviço e confira que os demais registros continuam disponíveis.
-7. Verifique o console e os tamanhos 1440 × 900, 768 × 1024 e 390 × 844.
+Neon Free não exige cartão nem prazo de avaliação, mas possui cotas de armazenamento, computação e tráfego. Mantenha ambos no plano Free e sem cartão. Se as cotas acabarem, aguarde a renovação; não faça upgrade. Não foram adicionados pings artificiais para impedir a suspensão.
 
-O login continua demonstrativo/local. A API não isola registros por aluno; o servidor mantém o conjunto compartilhado apresentado no trabalho.
+Referências: [Render Free](https://render.com/docs/free), [Neon Free](https://neon.com/pricing) e [planos Neon](https://neon.com/docs/introduction/plans).
+
+## Conferir a jornada online
+
+Crie uma matéria e tarefa exclusivas de teste; visualize, edite, recarregue, cancele uma exclusão e depois confirme. Remova os registros criados para o teste e reinicie a API para conferir persistência. Verifique console e os três viewports. O login continua demonstrativo/local; os registros da instância são compartilhados.
 
 ## Versão
 
-A entrega é registrada na main com a tag solicitada `etapa-08`. A existência da tag identifica o código; o status do workflow e o health check confirmam a publicação e a API separadamente.
+O commit inicial React e a tag etapa-08 já foram enviados. A adaptação gratuita continua na main. A tag identifica o código; o workflow e /api/health confirmam a publicação separadamente.

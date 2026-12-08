@@ -21,7 +21,7 @@ const url = base.href.replace(/\/$/, "");
 for (const path of ["health", "materias", "tarefas"]) {
   const response = await fetch(`${url}/${path}`, {
     headers: { Origin: origin },
-    signal: AbortSignal.timeout(20000),
+    signal: AbortSignal.timeout(path === "health" ? 90000 : 20000),
   });
   if (!response.ok)
     throw new Error(`A API respondeu HTTP ${response.status} em /${path}.`);
@@ -30,7 +30,7 @@ for (const path of ["health", "materias", "tarefas"]) {
   const body = await response.json();
   if (
     path === "health"
-      ? body.status !== "ok" || body.database !== "sqlite"
+      ? body.status !== "ok" || !["sqlite", "postgresql"].includes(body.database)
       : !Array.isArray(body)
   )
     throw new Error(`Resposta inesperada em /${path}.`);

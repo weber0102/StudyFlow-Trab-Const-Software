@@ -2,7 +2,7 @@
 
 ## Etapa 08
 
-O backend possui 17 testes, incluindo health check e CORS para o Pages. O front-end acrescenta 3 testes de validação/edição/filtros em `frontend/test/tasks.test.js` e 9 testes de navegador em `frontend/test/e2e/application.spec.js`.
+O backend possui 19 testes, incluindo health/CORS e os dois testes de publicação gratuita em `backend/test/deployment.test.js`: bloqueio de SQLite efêmero sem DATABASE_URL e tradução de falhas PostgreSQL em HTTP. O front-end acrescenta 3 testes em `frontend/test/tasks.test.js` e 9 testes de navegador em `frontend/test/e2e/application.spec.js`. Esses testes locais usam SQLite; a integração PostgreSQL real é verificada na publicação, sem confundir falhas simuladas com conexão real.
 
 ```bash
 cd backend

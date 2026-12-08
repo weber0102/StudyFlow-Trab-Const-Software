@@ -1,6 +1,6 @@
 # StudyFlow
 
-Aplicação acadêmica para organizar matérias, tarefas, prazos e sessões de estudo. A versão final usa **React + Vite → API REST Express → SQLite**, aproveitando a evolução das oito etapas do projeto.
+Aplicação acadêmica para organizar matérias, tarefas, prazos e sessões de estudo. A versão final usa **React + Vite → API REST Express → banco relacional**, aproveitando as oito etapas do projeto. O SQLite local foi preservado; a publicação gratuita utiliza PostgreSQL no Neon Free.
 
 ## Entrega final — Etapa 08
 
@@ -26,7 +26,7 @@ A identidade visual, logos clara/escura, menu recolhível, navegação mobile, f
 - React/React DOM 19.3.1, Vite 8.4.1 e plugin React 6.3.1.
 - HTML semântico, CSS com variáveis, Grid, Flexbox e media queries.
 - Context, hooks, props, callbacks, Fetch e async/await.
-- Node.js 24+, Express 5.3.0 e SQLite nativo (`node:sqlite`).
+- Node.js 24+, Express 5.3.0, SQLite nativo (`node:sqlite`) local e pg 8.23.1 para PostgreSQL online.
 - Testes nativos do Node e Playwright 1.65.2 para a interface.
 - Dependências com versões reproduzíveis nos dois package-lock.json.
 
@@ -85,7 +85,7 @@ Copie os exemplos apenas se precisar alterar os padrões:
 
 | Arquivo | Variáveis |
 | --- | --- |
-| `backend/.env.example` → `backend/.env` | PORT, HOST, DATABASE_PATH e CORS_ORIGINS. |
+| `backend/.env.example` → `backend/.env` | PORT, HOST, DATABASE_PATH, CORS_ORIGINS e, opcionalmente, DATABASE_URL/REQUIRE_EXTERNAL_DATABASE para PostgreSQL. |
 | `frontend/.env.example` → `frontend/.env` | VITE_API_URL, API_PROXY_TARGET e VITE_BASE_PATH. |
 
 A API tem base padrão `/api`. Para um servidor remoto, configure VITE_API_URL com o endereço HTTPS terminado em /api e libere a origem exata no CORS do backend. Variáveis VITE_ são públicas e nunca devem conter segredos.
@@ -141,7 +141,7 @@ npm run build
 npm run test:e2e
 ```
 
-Resultados verificados na entrega: **17 testes backend, 3 testes de lógica do front-end e 9 testes de navegador aprovados**. O backend inclui health check, CORS e a prova de persistência entre três processos reais. O navegador cobre jornada CRUD, falhas, lista vazia, validações, links antigos, funcionalidades preservadas e viewports 1440 × 900, 768 × 1024 e 390 × 844.
+Resultados verificados na entrega: **19 testes backend, 3 testes de lógica do front-end e 9 testes de navegador aprovados**. O backend inclui health check, CORS, bloqueio de SQLite efêmero na hospedagem, respostas de erro PostgreSQL e persistência local entre três processos reais. O navegador cobre jornada CRUD, falhas, lista vazia, validações, links antigos, funcionalidades preservadas e viewports 1440 × 900, 768 × 1024 e 390 × 844. A conexão PostgreSQL real é conferida separadamente na publicação.
 
 Os testes de navegador iniciam uma API isolada na porta 3108 e um banco temporário; não alteram o banco de uso normal. Para usar Chrome instalado, defina CHROME_PATH; para gerar capturas, defina CAPTURE_EVIDENCE=1 antes do teste. Instruções completas em [docs/etapa-08.md](docs/etapa-08.md).
 
@@ -170,7 +170,7 @@ Há 13 capturas e um registro HTTP real em `docs/evidencias/etapa-08/`. A coleç
 
 O workflow do GitHub Pages testa e compila a aplicação React. Publica somente `frontend/dist`, depois de verificar a API e o CORS. O endereço público do projeto é [StudyFlow](https://weber0102.github.io/StudyFlow-Trab-Const-Software/), cuja versão depende do último deploy concluído.
 
-**Pages não executa a API Node nem SQLite.** `render.yaml` prepara o backend com disco persistente de 1 GB. A variável de repositório VITE_API_URL conecta o Pages ao endereço HTTPS real desse serviço. Sem essa variável, o workflow testa o código e mantém a publicação anterior; com a variável, testa `/api/health`, matérias, tarefas e CORS antes de publicar. O React não substitui o banco por dados locais. Consulte [publicação com API persistente](docs/publicacao.md) para configuração, custos e verificações.
+**Pages não executa a API Node nem o banco.** `render.yaml` prepara somente Render Free, sem disco ou cartão, conectado ao Neon Free. DATABASE_URL é privada e pertence exclusivamente ao backend. A variável pública VITE_API_URL conecta o Pages ao endereço HTTPS da API. Sem essa variável, o workflow mantém o site anterior; com ela, verifica health, listas e CORS antes de publicar. Consulte [publicação gratuita](docs/publicacao.md) para configuração, limites e testes.
 
 O login é demonstrativo/local e não protege as rotas da API. Os registros são compartilhados entre clientes da mesma instância; não há isolamento por aluno. Preferências e sessão permanecem no navegador. Dados locais antigos não são migrados nem apagados automaticamente.
 

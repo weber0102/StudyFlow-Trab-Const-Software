@@ -37,9 +37,10 @@ export const createApp = ({ database = openDatabase(), allowedOrigins = [], repo
     next();
   });
   app.use("/api", express.json({ limit: "16kb", strict: false }));
-  app.get("/api/health", (request, response) => {
-    database.prepare("SELECT version FROM schema_migrations LIMIT 1").get();
-    response.json({ status: "ok", database: "sqlite" });
+  app.get("/api/health", async (request, response) => {
+    if (database.health) await database.health();
+    else database.prepare("SELECT version FROM schema_migrations LIMIT 1").get();
+    response.json({ status: "ok", database: database.kind || "sqlite" });
   });
   app.use("/api/tarefas", createTaskRouter(createTaskService(tasks, subjects)));
   app.use("/api/materias", createSubjectRouter(createSubjectService(subjects)));

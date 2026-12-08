@@ -67,12 +67,12 @@ test("validação e IDs de matérias rejeitam dados inválidos", async (context)
   }
 });
 
-test("SQL protege PK, FK, UNIQUE, CHECK, NOT NULL e tipos mesmo sem service", (context) => {
+test("SQL protege PK, FK, UNIQUE, CHECK, NOT NULL e tipos mesmo sem service", async (context) => {
   const database = openDatabase({ filename: ":memory:" });
   context.after(() => database.close());
   assert.equal(database.prepare("PRAGMA foreign_keys").get().foreign_keys, 1);
   const subjects = createSubjectService(createSubjectRepository(database));
-  const subject = subjects.create({ name: "Algoritmos" });
+  const subject = await subjects.create({ name: "Algoritmos" });
   const insert = database.prepare("INSERT INTO checkins(id, subject_id, minutes, note, created_at) VALUES (?, ?, ?, ?, ?)");
   assert.throws(() => insert.run(randomUUID(), missing, 20, "", "agora"), /FOREIGN KEY/);
   assert.throws(() => insert.run(randomUUID(), subject.id, 0, "", "agora"), /CHECK/);

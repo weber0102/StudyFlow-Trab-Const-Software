@@ -13,7 +13,7 @@ const startApi = async (context, options = {}) => {
   const database = options.database || openDatabase({ filename: ":memory:" });
   const subjects = createSubjectService(createSubjectRepository(database));
   if (options.seed) seedDatabase(database);
-  else for (const name of ["Construção de Software", "Cálculo I", "Banco de Dados"]) subjects.create({ name });
+  else for (const name of ["Construção de Software", "Cálculo I", "Banco de Dados"]) await subjects.create({ name });
   const server = createApp({ ...options, database }).listen(0, "127.0.0.1");
   await new Promise((resolve) => server.once("listening", resolve));
   context.after(() => { server.closeAllConnections(); return new Promise((resolve) => server.close(() => { database.close(); resolve(); })); });
